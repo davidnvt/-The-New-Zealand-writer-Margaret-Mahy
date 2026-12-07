@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IELTS Reading: The New Zealand writer Margaret Mahy</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR (giống thanh tiêu đề bài thi IELTS trên máy) ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 1px;
+        color: #d4002a;
+    }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard {
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
+    }
+    .reading-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+
+    .reading-panel h1 {
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .reading-panel p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+
+    .gap {
+        display: inline-block;
+        width: 96px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        text-indent: 0;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+    .notes-exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .notes-exp-title.show { display: block; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .hl-hint { font-size: 12px; color: #666; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    .passage-sub { text-align: center; font-style: italic; font-size: 15px; margin: -12px 0 20px; color: #333; }
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .reading-panel p.bullet { padding-left: 22px; text-indent: -14px; }
+    .notes-box p { margin: 6px 0; line-height: 2.3; }
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .tf-options label b { margin-right: 2px; }
+    .list-box { border: 1px solid #000; padding: 10px 18px; margin: 6px 0 16px; width: fit-content; max-width: 100%; line-height: 1.7; font-size: 15px; }
+    .list-box h3 { text-align: center; font-size: 15px; margin-bottom: 4px; }
+    .list-box .li { display: flex; gap: 12px; }
+    .list-box .li b { min-width: 30px; }
+    .sel-item { margin-bottom: 12px; }
+    .sel-row { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.5; }
+    .sel-row > b { min-width: 22px; }
+    .sel-row > span { flex: 0 1 auto; }
+    .sel-row select { font: 14px Arial, Helvetica, sans-serif; height: 28px; min-width: 84px; border: 1px solid #767676; background: #fff; padding: 0 4px; cursor: pointer; }
+    .sel-row select:focus { outline: 2px solid #0b57d0; }
+    .sel-row select.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .sel-row select.wrong { border: 2px solid #d4002a; background: #fdecee; }
+    .sel-row select:disabled { color: #000; opacity: 1; }
+  .dz{display:inline-block;min-width:150px;min-height:28px;padding:3px 10px;margin:2px 3px;border:1px dashed #555;border-radius:3px;text-align:center;vertical-align:middle;cursor:pointer;background:#fff;line-height:1.4}
+  .dz.filled{border-style:solid;background:#f6f6f2}
+  .dz.over{background:#eef4ff;border-color:#1a5fb4}
+  .dz.correct{background:#d8f0dd;border-color:#2e7d32}
+  .dz.wrong{background:#f8d7db;border-color:#c62828}
+  .dn-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .dn-chip{border:1px solid #888;border-radius:3px;padding:5px 10px;background:#fff;cursor:grab;user-select:none}
+  .dn-chip.used{opacity:.35}
+  .dn-chip.picked{outline:2px solid #1a5fb4;background:#eef4ff}
+  .dn-chip.dragging{opacity:.5}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 14</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 3</strong><br>Read the text and answer questions 27–40.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>The New Zealand writer Margaret Mahy</h1>
+        <p>In a career spanning some fifty years, Margaret Mahy has come to occupy a unique place in New Zealand writing with innovative fiction and original characterisation. In our solidly realist tradition, the linguistic fireworks of Mahy's children's fiction and the explorations of human behaviour at the heart of her supernatural teenage fiction stand gloriously alone. Mahy's clearest heir, I have always thought, is Elizabeth Knox - and maybe the true inheritance there is sheer singularity. Mahy, too, has ventured into imaginative territory unknown to other local writers. So it was with great pleasure that I visited Mahy recently at her Governor's Bay home to talk about her new book. As with all journalists, she is generous to a fault with her time and attention; and, as always - despite her careful consideration of questions and thoughtful answers - I'm reminded she isn't truly comfortable making herself or her life the heart of any conversation.</p>
+        <p>Certainly, any consideration of the style of Mahy's novels and picture books throws up irresistible theories. As a writer committed to supporting herself through her art, she has seldom had the time for formal research. Rather, it has been a matter of going out and finding inspiration from her immediate environment: the writing on the side of a bus; a spelling mistake in a note to herself; the similarity between a cat and a fur hat. But despite these sometimes mundane origins, the settings for her stories are delightfully varied, as these books celebrate the dramatic plot twists and unpredictability of adventures on the high seas or in Antarctica, and also in quite unassuming places like the library or even down the back of a chair at home. Mahy has a lifelong affection for characters who are agents of upheaval and disturbance. Her junior and picture books are peppered with pirates, robbers and lions, though they appear alongside librarians, mothers and children, working against comfortable stereotype. Her fictions often have at their heart a young adult burdened with special powers, such as the ability to cast spells in order to transform their world in supernatural and fantastical ways. Another common feature is that, while the conclusions of her tales are usually predictable, they leave the reader feeling absolutely complete, the moral questions resulting from our hero's powers having been resolved.</p>
+        <p>Many of these themes can be found in her new novel, <em>The Magician of Hoad</em>. The book was begun more than 15 years ago and envisioned as an 'entire' fantasy - one set in a fully imagined world with detailed history and complex tribal inter-relationships, a classical hero quest at its heart. The story ballooned at one point to 800 pages and has been through at least two substantial rewrites. Now half its original size, it is a fascinating read - an adventure, a romance, and a gold mine of Mahy literary preoccupations.</p>
+        <p>The other splendid Mahy publication this year is a re-issue of <em>Bubble Trouble</em> in a now illustrated edition. This tongue-twister tale first appeared in 1991, was included in 100 New Zealand Poems (1993) and has been recited by Mahy at countless private and public functions. Perhaps more than any other work, <em>Bubble Trouble</em> is the Mahy that New Zealand children and their parents know so well, the rollicking story of a clown who serves up a joyous torrent of word play and unexpected rhyme.</p>
+        <p>Those connections are four or five deep now. I read <em>The Lion in the Meadow</em> in the School Journal in the late 1960s; my stepdaughter listened to <em>The Boy Who Was Followed Home</em> over and over in the 1970s; my own children sat very still mouthing <em>The Great White Man-Eating Shark</em> in the 80s and 90s; now in the 21st century, my grandchildren have heard <em>Down in the Dragon's Tongue</em>, <em>A Summery Saturday Morning</em> and <em>Dashing D</em> many times.</p>
+        <p>Of course, readers are important to any working writer, but Mahy's espousal of the act of reading goes beyond that: a book is not properly finished, she has often said, until it has been read, because a reader brings something important to the book. So, doubtless out of need to build a market - she's not ignorant of her popularity - but also out of genuine care for that other dynamic part of the author-reader relationship, Mahy has, until recently, kept up a punishing schedule of public appearances.</p>
+        <p>Private conversation with Mahy has always been a wild ride - marvellous, in the true sense of the word, the product of a hungry head and an infinite capacity to be astonished. She races away at one stage to consult an encyclopaedia for L M Montgomery's date of death, and speculates about the 'real' Montgomery, creator of the ever-popular <em>Anne of Green Gables</em>. Although I'd come to talk about her new book, I couldn't help but be captivated by her infectious curiosity.</p>
+        <p>A few years ago, the writer David Hill told a funny story. Though his writing was, he conceded, very different from Mahy's, he had been affected by her peculiarly alert way of looking at the world, particularly the mad, slippery life of language. Once, Hill said, in a motel room, a sign on a door caught his eye: 'This door is alarmed'. Mahy would like that, thought Hill. She would enjoy the comedy just below the surface of the formal warning; she would leap immediately to the possibilities for story and language play: 'Yes, and this window is concerned, this light fitting is irritated.' His story was a wonderful comment on Mahy's vision.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 3</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    const YN = ['YES', 'NO', 'NOT GIVEN'].map(v => ({ v, label: v }));
+    const mcOpts = o => Object.entries(o).map(([v, t]) => ({ v, label: `<b>${v}</b>&nbsp; ${t}` }));
+    const WORDS = { A: `disruptive and unpredictable`, B: `everyday`, C: `loveable`, D: `controversial`, E: `exotic and ordinary`, F: `isolated`, G: `unconfident`, H: `unsurprising but satisfying`, I: `magical` };
+    const TEST = {
+        part: 3,
+        answers: {
+            27: `NO`, 28: `NOT GIVEN`, 29: `NOT GIVEN`, 30: `YES`, 31: `NO`,
+            32: `B`, 33: `E`, 34: `I`, 35: `H`,
+            36: `B`, 37: `C`, 38: `D`, 39: `C`, 40: `A`
+        },
+        blocks: [
+            {
+                type: 'radio', title: `Questions 27–31`, options: YN,
+                instr: `<p>Do the following statements agree with the views of the writer in Reading Passage 3?</p><p>In boxes 27–31 on your answer sheet, write</p>
+                    <table class="tfng-key"><tr><td><b>YES</b></td><td>if the statement agrees with the views of the writer</td></tr><tr><td><b>NO</b></td><td>if the statement contradicts the views of the writer</td></tr><tr><td><b>NOT GIVEN</b></td><td>if it is impossible to say what the writer thinks about this</td></tr></table>`,
+                items: [
+                    { n: 27, text: `Mahy explores the traditional themes of New Zealand literature.` },
+                    { n: 28, text: `Mahy's children's books have been more popular than her teenage books.` },
+                    { n: 29, text: `Mahy and Knox have sometimes criticised each other's work.` },
+                    { n: 30, text: `Mahy is welcoming to interviewers.` },
+                    { n: 31, text: `Mahy is at ease speaking about her experiences.` }
+                ]
+            },
+            {
+                type: 'dragnotes', title: `Questions 32–35`, gaps: [32, 33, 34, 35],
+                options: Object.entries(WORDS).map(([v, label]) => ({ v, label })), labels: WORDS,
+                instr: `<p>Complete the summary using the list of words, <b>A–I</b>, below.</p><p>Write the correct letter, <b>A–I</b>, in boxes 32–35 on your answer sheet.</p>`,
+                html: `<p>Mahy's determination to earn a living from writing has encouraged her to find the ideas for her work in {{32}} places. The stories themselves are set in locations that are {{33}}. Almost all of her books feature unruly people, and very often an adolescent who possesses {{34}} abilities. Finally, the endings of the stories tend to be {{35}}.</p>`
+            },
+            {
+                type: 'radio', title: `Questions 36–40`,
+                instr: `<p>Choose the correct letter, <b>A, B, C</b> or <b>D</b>.</p><p>Write the correct letter in boxes 36–40 on your answer sheet.</p>`,
+                items: [
+                    { n: 36, text: `What does the writer say about <i>The Magician of Hoad</i>?`, options: mcOpts({ A: `It is partly based on true history.`, B: `It was restructured in the writing process.`, C: `It is quite different from conventional stories.`, D: `It does not reflect the usual themes of Mahy's work.` }) },
+                    { n: 37, text: `According to the writer, <i>Bubble Trouble</i>`, options: mcOpts({ A: `was first illustrated in 1991.`, B: `is written in plain language.`, C: `is an old favourite for many families.`, D: `has not been read aloud by Mahy before.` }) },
+                    { n: 38, text: `The writer's purpose in the fifth paragraph is to`, options: mcOpts({ A: `show how Mahy's style has changed through generations.`, B: `criticise Mahy's children's stories for being repetitive.`, C: `describe how new media have changed entertainment.`, D: `illustrate Mahy's popularity with generations of children.` }) },
+                    { n: 39, text: `According to the sixth paragraph, which of the following is true?`, options: mcOpts({ A: `Readers sometimes do not finish Mahy's books.`, B: `Mahy actively encourages feedback from readers.`, C: `Readers are necessary in order to complete a book.`, D: `Mahy does not realise how important she is to some readers.` }) },
+                    { n: 40, text: `What is the writer doing in the final paragraph?`, options: mcOpts({ A: `illustrating Mahy's view of the world`, B: `comparing Mahy with another writer`, C: `correcting a misconception about Mahy`, D: `suggesting reasons for Mahy's approach` }) }
+                ]
+            }
+        ],
+        exp: {
+            27: {
+                kw: `explores the <b>traditional themes</b> of New Zealand literature`, loc: `Đoạn 1, câu 2–4`,
+                quote: `In our <b>solidly realist tradition</b>, the linguistic fireworks of Mahy's children's fiction and the explorations of human behaviour... <b>stand gloriously alone</b>... Mahy, too, has ventured into <b>imaginative territory unknown to other local writers</b>.`,
+                vi: `Truyền thống văn học New Zealand là hiện thực ("solidly realist tradition"). Tác giả nói tác phẩm của Mahy "đứng riêng một mình" (stand gloriously alone) và đi vào vùng tưởng tượng mà các nhà văn trong nước chưa từng khám phá. Như vậy Mahy <b>không</b> theo các chủ đề truyền thống. Đáp án: <b>NO</b>.`,
+                tip: `"traditional" trái nghĩa với "innovative", "unique", "unknown to other local writers". Đây đều là những từ tác giả dùng để khen Mahy.`
+            },
+            28: {
+                kw: `children's books <b>more popular than</b> her teenage books`, loc: `Đoạn 1, câu 2`,
+                quote: `...the linguistic fireworks of Mahy's <b>children's fiction</b> and the explorations of human behaviour at the heart of her supernatural <b>teenage fiction</b> stand gloriously alone.`,
+                vi: `Bài có nhắc cả sách thiếu nhi lẫn sách cho tuổi teen, nhưng chỉ khen cả hai là độc đáo. Tác giả <b>không so sánh</b> mức độ phổ biến giữa hai loại này. Đáp án: <b>NOT GIVEN</b>.`,
+                tip: `Câu đề có phép so sánh (more popular than) mà bài không có. Đây là dấu hiệu thường gặp của NOT GIVEN.`
+            },
+            29: {
+                kw: `Mahy and <b>Knox</b> have sometimes <b>criticised each other's work</b>`, loc: `Đoạn 1, câu 3`,
+                quote: `<b>Mahy's clearest heir</b>, I have always thought, <b>is Elizabeth Knox</b> - and maybe the true inheritance there is sheer singularity.`,
+                vi: `Knox chỉ được nhắc đến một lần, khi tác giả cho rằng bà là "người kế thừa rõ nhất" của Mahy. Bài không nói gì về việc hai người phê bình tác phẩm của nhau. Đáp án: <b>NOT GIVEN</b>.`,
+                tip: `Tên riêng Knox giúp tìm vị trí nhanh, nhưng hành động "criticised" thì không có trong bài.`
+            },
+            30: {
+                kw: `<b>welcoming</b> to interviewers`, loc: `Đoạn 1, câu gần cuối`,
+                quote: `As with all journalists, <b>she is generous to a fault with her time and attention</b>...`,
+                vi: `"interviewers" = "journalists" (nhà báo, ở đây là người phỏng vấn). "welcoming" = "generous to a fault with her time and attention" (hào phóng hết mức về thời gian và sự quan tâm). Đáp án: <b>YES</b>.`,
+                tip: `"to a fault" là thành ngữ nghĩa là "quá mức, đến mức thái quá". Ở đây nó nhấn mạnh sự hào phóng, không phải chê.`
+            },
+            31: {
+                kw: `<b>at ease</b> speaking about <b>her experiences</b>`, loc: `Đoạn 1, câu cuối`,
+                quote: `...I'm reminded <b>she isn't truly comfortable making herself or her life the heart of any conversation</b>.`,
+                vi: `"at ease" = "comfortable", "speaking about her experiences" = "making herself or her life the heart of any conversation" (lấy bản thân hay cuộc đời mình làm trọng tâm câu chuyện). Bài nói bà <b>không</b> thực sự thoải mái khi làm điều này, ngược với đề. Đáp án: <b>NO</b>.`,
+                tip: `Câu 30 và 31 nằm cạnh nhau: Mahy cởi mở với người phỏng vấn (YES), nhưng lại ngại nói về bản thân (NO). Đừng để đáp án câu 30 ảnh hưởng đến câu 31.`
+            },
+            32: {
+                kw: `determination to <b>earn a living from writing</b>, find ideas in ___ places`, loc: `Đoạn 2, câu 2–3`,
+                quote: `As a writer <b>committed to supporting herself through her art</b>, she has seldom had the time for formal research. Rather, it has been a matter of going out and finding inspiration from her <b>immediate environment</b>: the writing on the side of a bus; a spelling mistake in a note to herself; the similarity between a cat and a fur hat.`,
+                vi: `"earn a living from writing" = "supporting herself through her art" (tự nuôi sống bằng nghệ thuật của mình). Bà tìm ý tưởng từ "immediate environment" (môi trường ngay xung quanh), với các ví dụ rất bình thường như chữ viết trên xe buýt, lỗi chính tả. Câu sau còn gọi chúng là "mundane origins" (nguồn gốc tầm thường). Đáp án: <b>B</b> (everyday).`,
+                tip: `"mundane" (tầm thường, thường ngày) là từ đồng nghĩa trực tiếp với "everyday".`
+            },
+            33: {
+                kw: `stories <b>set in locations</b> that are ___`, loc: `Đoạn 2, câu 4`,
+                quote: `...the <b>settings</b> for her stories are delightfully varied, as these books celebrate... adventures <b>on the high seas or in Antarctica</b>, and also in <b>quite unassuming places like the library or even down the back of a chair at home</b>.`,
+                vi: `"locations" = "settings" (bối cảnh). Bối cảnh vừa là những nơi xa lạ, kỳ thú (biển khơi, Nam Cực), vừa là những nơi rất bình thường (thư viện, khe ghế ở nhà). Hai vế này khớp với <b>E</b> (exotic and ordinary).`,
+                tip: `Đừng chọn B (everyday), vì "everyday" chỉ đúng với một nửa. Đáp án phải bao gồm cả hai loại bối cảnh. Hơn nữa B đã dùng cho câu 32.`
+            },
+            34: {
+                kw: `an <b>adolescent</b> who possesses ___ <b>abilities</b>`, loc: `Đoạn 2, câu 7`,
+                quote: `Her fictions often have at their heart <b>a young adult burdened with special powers</b>, such as the ability to <b>cast spells</b> in order to transform their world in <b>supernatural and fantastical ways</b>.`,
+                vi: `"adolescent" = "young adult" (thanh thiếu niên), "abilities" = "powers". Khả năng đó là phép thuật ("cast spells", "supernatural and fantastical"). Đáp án: <b>I</b> (magical).`,
+                tip: `Câu ngay trước nói về "unruly people" = "agents of upheaval and disturbance" (cướp biển, trộm, sư tử). Ý này ứng với A (disruptive and unpredictable), nhưng A không phải đáp án của câu nào cả. Đây là phương án gây nhiễu.`
+            },
+            35: {
+                kw: `<b>endings</b> of the stories tend to be ___`, loc: `Đoạn 2, câu cuối`,
+                quote: `...while <b>the conclusions of her tales are usually predictable</b>, they <b>leave the reader feeling absolutely complete</b>, the moral questions resulting from our hero's powers having been resolved.`,
+                vi: `"endings" = "conclusions" (phần kết). "predictable" (dễ đoán) = "unsurprising" (không gây bất ngờ). "leave the reader feeling absolutely complete" (khiến người đọc cảm thấy trọn vẹn) = "satisfying". Đáp án: <b>H</b> (unsurprising but satisfying).`,
+                tip: `Từ "while" trong bài tương ứng với "but" trong phương án H: hai ý tương phản nhau.`
+            },
+            36: {
+                kw: `<i>The Magician of Hoad</i>`, loc: `Đoạn 3`,
+                quote: `The book was begun more than 15 years ago... The story ballooned at one point to 800 pages and <b>has been through at least two substantial rewrites</b>. <b>Now half its original size</b>, it is a fascinating read...`,
+                vi: `Cuốn sách đã được viết lại lớn ít nhất hai lần, và từ 800 trang giờ chỉ còn một nửa. Như vậy cấu trúc của nó đã được thay đổi trong quá trình viết. Đáp án: <b>B</b>.`,
+                opts: {
+                    A: `Sai. Bài nói đây là thế giới "fully imagined" (hoàn toàn tưởng tượng) với lịch sử chi tiết. Đó là lịch sử hư cấu, không phải lịch sử thật.`,
+                    B: `Đúng. "restructured in the writing process" = "two substantial rewrites", "now half its original size".`,
+                    C: `Sai. Bài nói truyện có "a classical hero quest at its heart" (hành trình anh hùng cổ điển), tức là khá truyền thống.`,
+                    D: `Sai. Đoạn mở đầu "Many of these themes can be found in her new novel" và gọi cuốn sách là "a gold mine of Mahy literary preoccupations" (mỏ vàng các mối quan tâm văn chương của Mahy), tức là sách phản ánh <b>đúng</b> các chủ đề quen thuộc của bà.`
+                },
+                tip: ``
+            },
+            37: {
+                kw: `<i>Bubble Trouble</i>`, loc: `Đoạn 4`,
+                quote: `This tongue-twister tale <b>first appeared in 1991</b>... and <b>has been recited by Mahy</b> at countless private and public functions. Perhaps more than any other work, <i>Bubble Trouble</i> is <b>the Mahy that New Zealand children and their parents know so well</b>...`,
+                vi: `"an old favourite for many families" = "the Mahy that New Zealand children and their parents know so well" (tác phẩm mà trẻ em và cha mẹ ở New Zealand đều biết rõ). Truyện đã có từ năm 1991, nên là "old". Đáp án: <b>C</b>.`,
+                opts: {
+                    A: `Sai. Năm 1991 là năm truyện <b>ra mắt lần đầu</b>. Phiên bản có tranh minh họa là bản tái bản năm nay ("now illustrated edition").`,
+                    B: `Sai. Truyện là "tongue-twister" (câu nói líu lưỡi), đầy "word play and unexpected rhyme" (chơi chữ, vần bất ngờ), hoàn toàn không phải ngôn ngữ đơn giản.`,
+                    C: `Đúng. Gia đình nào ở New Zealand cũng biết, và truyện đã có từ lâu.`,
+                    D: `Sai. Mahy đã đọc thuộc lòng truyện này ở "countless" (vô số) buổi gặp gỡ.`
+                },
+                tip: `Phương án A là bẫy ghép sai: lấy năm 1991 và chữ "illustrated" từ hai vế khác nhau trong bài rồi ghép lại.`
+            },
+            38: {
+                kw: `<b>purpose</b> in the fifth paragraph`, loc: `Đoạn 5`,
+                quote: `Those connections are four or five deep now. I read <i>The Lion in the Meadow</i>... in the late 1960s; my stepdaughter... in the 1970s; my own children... in the 80s and 90s; now in the 21st century, my grandchildren have heard...`,
+                vi: `Tác giả kể bốn thế hệ trong gia đình mình, từ bản thân, con riêng của vợ/chồng, con ruột đến cháu, đều đọc và yêu thích truyện của Mahy qua nhiều thập kỷ. Mục đích là minh họa việc Mahy được trẻ em nhiều thế hệ yêu thích. Đáp án: <b>D</b>.`,
+                opts: {
+                    A: `Sai. Đoạn này nói về các <b>thế hệ người đọc</b>, không nói phong cách viết của Mahy thay đổi.`,
+                    B: `Sai. Các chi tiết "over and over", "many times" cho thấy trẻ thích nghe đi nghe lại, không phải chê truyện lặp lại.`,
+                    C: `Sai. Đoạn này không nhắc đến phương tiện truyền thông mới.`,
+                    D: `Đúng. "generations of children" ứng với chuỗi "four or five deep", từ những năm 1960 đến thế kỷ 21.`
+                },
+                tip: `Với câu hỏi về mục đích của một đoạn, hãy hỏi: các ví dụ trong đoạn cùng chứng minh điều gì?`
+            },
+            39: {
+                kw: `sixth paragraph, which is <b>true</b>`, loc: `Đoạn 6, câu 1`,
+                quote: `...<b>a book is not properly finished</b>, she has often said, <b>until it has been read</b>, because a reader brings something important to the book.`,
+                vi: `Mahy cho rằng một cuốn sách chưa thực sự hoàn chỉnh cho đến khi có người đọc nó. Như vậy người đọc là cần thiết để hoàn thành một cuốn sách. Đáp án: <b>C</b>.`,
+                opts: {
+                    A: `Sai. Bẫy từ "finished": trong bài, "not properly finished" nói về <b>cuốn sách</b> chưa hoàn chỉnh, không phải người đọc bỏ dở.`,
+                    B: `Sai. Mahy xuất hiện trước công chúng rất nhiều, nhưng bài không nói bà chủ động xin ý kiến phản hồi.`,
+                    C: `Đúng. "necessary in order to complete a book" = "a book is not properly finished... until it has been read".`,
+                    D: `Sai. Bài nói ngược lại: "she's not ignorant of her popularity" (bà không phải không biết mình nổi tiếng).`
+                },
+                tip: `"not ignorant of" là phủ định kép, nghĩa là "có biết". Phương án D nói ngược lại.`
+            },
+            40: {
+                kw: `final paragraph, what is the writer <b>doing</b>`, loc: `Đoạn 8`,
+                quote: `...he had been affected by her <b>peculiarly alert way of looking at the world</b>, particularly the mad, slippery life of language... 'Yes, and this window is concerned, this light fitting is irritated.' <b>His story was a wonderful comment on Mahy's vision</b>.`,
+                vi: `Tác giả kể câu chuyện của David Hill về tấm biển "This door is alarmed" để minh họa cách Mahy nhìn thế giới: tinh nhạy và thích chơi chữ. Câu cuối khẳng định đây là lời nhận xét tuyệt vời về "Mahy's vision" (tầm nhìn của Mahy). Đáp án: <b>A</b>.`,
+                opts: {
+                    A: `Đúng. "illustrating" = kể một câu chuyện làm ví dụ, "view of the world" = "way of looking at the world" / "vision".`,
+                    B: `Sai. David Hill có được nhắc đến, và có câu "his writing was very different from Mahy's", nhưng đoạn văn không nhằm so sánh hai nhà văn. Hill chỉ là người kể chuyện.`,
+                    C: `Sai. Không có hiểu lầm nào về Mahy được nêu ra để sửa.`,
+                    D: `Sai. Đoạn này cho thấy Mahy nhìn thế giới <b>như thế nào</b>, chứ không giải thích <b>vì sao</b> bà có cách tiếp cận đó.`
+                },
+                tip: `Câu kết đoạn ("His story was a wonderful comment on Mahy's vision") thường chính là chìa khóa cho câu hỏi về mục đích của đoạn.`
+            }
+        }
+    };
+
+    // ================== ENGINE ==================
+    const NUMS = [];
+    const blockOf = {};
+    TEST.blocks.forEach(b => {
+        const ns = (b.type === 'notes' || b.type === 'dragnotes') ? b.gaps : b.type === 'multi' ? b.nums : b.items.map(i => i.n);
+        ns.forEach(n => { NUMS.push(n); blockOf[n] = b; });
+    });
+    NUMS.sort((a, b) => a - b);
+    const TOTAL = NUMS.length;
+
+    const emptyUser = () => { const u = {}; NUMS.forEach(n => u[n] = ""); return u; };
+    let user = emptyUser();
+    let submitted = false;
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isGap = n => blockOf[n].type === 'notes';
+    const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+
+    function isCorrect(n) {
+        const v = user[n];
+        if (!v) return false;
+        if (blockOf[n].type === 'multi') return blockOf[n].correct.includes(v);
+        const a = TEST.answers[n];
+        return Array.isArray(a) ? a.map(norm).includes(norm(v)) : v === a;
+    }
+    function label(n, v) {
+        const b = blockOf[n];
+        if (!v) return '(bỏ trống)';
+        return b.labels && b.labels[v] ? `${esc(v)} (${b.labels[v]})` : esc(v);
+    }
+    const correctVal = n => Array.isArray(TEST.answers[n]) ? TEST.answers[n][0] : TEST.answers[n];
+
+    function gap(n) {
+        return `<input type="text" class="gap" id="inp-${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user[n])}" ${submitted ? 'disabled' : ''}>`;
+    }
+
+    function expHtml(n) {
+        const e = TEST.exp[n], ok = isCorrect(n);
+        let h = `<div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${label(n, user[n])}</u> | Đáp án: <u>${label(n, correctVal(n))}</u></div>`;
+        if (e.kw) h += `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>`;
+        h += `<p><b>📍 Vị trí:</b> ${e.loc}</p><div class="quote">${e.quote}</div><p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${L === correctVal(n) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    function multiExp(b, sel, cnt) {
+        const e = TEST.exp[b.nums[0]];
+        let h = `<div class="verdict">${cnt === b.correct.length ? '✓ Đúng' : cnt ? '◐ Đúng một phần' : '✗ Sai'} | Câu ${b.nums[0]}–${b.nums[b.nums.length - 1]}: Bạn chọn: <u>${sel.length ? sel.slice().sort().join(', ') : '(bỏ trống)'}</u> | Đáp án: <u>${b.correct.join(', ')}</u> (đúng ${cnt}/${b.correct.length})</div>`;
+        if (e.kw) h += `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>`;
+        if (e.loc) h += `<p><b>📍 Vị trí:</b> ${e.loc}</p>`;
+        if (e.quote) h += `<div class="quote">${e.quote}</div>`;
+        if (e.vi) h += `<p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${b.correct.includes(L) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    let dnPick = null;
+    function rerenderKeep() {
+        const qp = document.getElementById('quizPanel'), y = qp.scrollTop;
+        renderQuiz(); qp.scrollTop = y;
+    }
+
+    function renderBlock(b) {
+        const dis = submitted ? 'disabled' : '';
+        let h = `<div class="q-block"><h2>${b.title}</h2><div class="q-instr">${b.instr}</div>`;
+        if (b.type === 'radio') {
+            if (b.prompt) h += `<div class="mc-question">${b.prompt}</div>`;
+            for (const it of b.items) {
+                const opts = it.options || b.options;
+                h += `<div class="tf-item" id="q-${it.n}">
+                    <div class="tf-stmt"><b>${it.n}</b>${it.text}</div>
+                    <div class="tf-options">
+                        ${opts.map(o => `<label data-val="${o.v}"><input type="radio" name="q${it.n}" value="${o.v}" ${user[it.n] === o.v ? 'checked' : ''} ${dis}> ${o.label}</label>`).join('')}
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        } else if (b.type === 'notes') {
+            h += `<div class="notes-box">${b.html.replace(/\{\{(\d+)\}\}/g, (m, n) => `<span id="q-${n}">${gap(+n)}</span>`)}</div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.gaps[0]}–${b.gaps[b.gaps.length - 1]}</div>`;
+            h += b.gaps.map(n => `<div class="exp" id="exp-${n}"></div>`).join('');
+        } else if (b.type === 'multi') {
+            const chosen = b.nums.map(k => user[k]).filter(Boolean);
+            h += `<div class="tf-item" id="q-${b.nums[0]}"><span id="q-${b.nums[1]}"></span>
+                <div class="tf-stmt">${b.question}</div>
+                <div class="tf-options multi-opts">
+                    ${b.options.map(o => `<label data-val="${o.v}"><input type="checkbox" name="m${b.nums[0]}" value="${o.v}" ${chosen.includes(o.v) ? 'checked' : ''} ${dis}><b>${o.v}</b><span>${o.label}</span></label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${b.nums[0]}"></div>
+            </div>`;
+        } else if (b.type === 'dragnotes') {
+            const used = b.gaps.map(k => user[k]).filter(Boolean);
+            const lab = v => b.options.find(o => o.v === v).label;
+            h += `<div class="notes-box">${b.html.replace(/\{\{(\d+)\}\}/g, (m, n) => {
+                const v = user[+n];
+                return `<span class="dz ${v ? 'filled' : ''}" id="q-${n}" data-n="${n}" title="${v ? 'Bấm để xóa' : ''}">${v ? `<b>${v}</b>&nbsp;${lab(v)}` : `<b>${n}</b>`}</span>`;
+            })}</div>`;
+            h += `<div class="list-box dn-list">${b.options.map(o => `<span class="dn-chip ${used.includes(o.v) ? 'used' : ''}" draggable="${!submitted}" data-v="${o.v}"><b>${o.v}</b>&nbsp;${o.label}</span>`).join('')}</div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.gaps[0]}–${b.gaps[b.gaps.length - 1]}</div>`;
+            h += b.gaps.map(n => `<div class="exp" id="exp-${n}"></div>`).join('');
+        } else if (b.type === 'grid') {
+            h += `<table class="grid-tbl"><thead><tr><th></th>${b.options.map(o => `<th>${o}</th>`).join('')}</tr></thead><tbody>`;
+            for (const it of b.items) {
+                h += `<tr id="q-${it.n}"><td class="grid-q"><b>${it.n}</b> ${it.text}</td>${b.options.map(o => `<td><label data-val="${o}" title="${o}"><input type="radio" name="q${it.n}" value="${o}" aria-label="${it.n} ${o}" ${user[it.n] === o ? 'checked' : ''} ${dis}></label></td>`).join('')}</tr>`;
+            }
+            h += `</tbody></table><div class="notes-exp-title">Giải thích chi tiết câu ${b.items[0].n}–${b.items[b.items.length - 1].n}</div>`;
+            h += b.items.map(it => `<div class="exp" id="exp-${it.n}"></div>`).join('');
+        } else if (b.type === 'select') {
+            if (b.listHtml) h += `<div class="list-box">${b.listHtml}</div>`;
+            for (const it of b.items) {
+                h += `<div class="sel-item" id="q-${it.n}">
+                    <div class="sel-row"><b>${it.n}</b><span>${it.text}</span>
+                        <select id="sel-${it.n}" aria-label="Question ${it.n}" ${dis}>
+                            <option value=""></option>
+                            ${b.options.map(o => `<option value="${o}" ${user[it.n] === o ? 'selected' : ''}>${o}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        }
+        return h + `</div>`;
+    }
+
+    function renderQuiz() {
+        document.getElementById('quiz-container').innerHTML =
+            TEST.blocks.map(renderBlock).join('') +
+            `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${submitted ? 'disabled' : ''}>Nộp bài và xem giải thích</button>`;
+
+        NUMS.forEach(n => {
+            const b = blockOf[n];
+            if (b.type === 'notes') {
+                document.getElementById(`inp-${n}`).addEventListener('input', e => { user[n] = e.target.value.trim(); updateNav(); });
+            } else if (b.type === 'dragnotes') {
+                if (n !== b.gaps[0] || submitted) return;
+                const put = (k, v) => { b.gaps.forEach(g => { if (user[g] === v) user[g] = ""; }); user[k] = v; dnPick = null; rerenderKeep(); };
+                const blk = document.getElementById(`q-${b.gaps[0]}`).closest('.q-block');
+                blk.querySelectorAll('.dn-chip').forEach(c => {
+                    c.addEventListener('dragstart', ev => { ev.dataTransfer.setData('text/plain', c.dataset.v); c.classList.add('dragging'); });
+                    c.addEventListener('dragend', () => c.classList.remove('dragging'));
+                    c.addEventListener('click', () => { dnPick = dnPick === c.dataset.v ? null : c.dataset.v; blk.querySelectorAll('.dn-chip').forEach(x => x.classList.toggle('picked', x.dataset.v === dnPick)); });
+                });
+                b.gaps.forEach(k => {
+                    const z = document.getElementById(`q-${k}`);
+                    z.addEventListener('dragover', ev => { ev.preventDefault(); z.classList.add('over'); });
+                    z.addEventListener('dragleave', () => z.classList.remove('over'));
+                    z.addEventListener('drop', ev => { ev.preventDefault(); const v = ev.dataTransfer.getData('text/plain'); if (v) put(k, v); });
+                    z.addEventListener('click', () => { if (dnPick) put(k, dnPick); else if (user[k]) { user[k] = ""; rerenderKeep(); } });
+                });
+            } else if (b.type === 'multi') {
+                if (n !== b.nums[0]) return;
+                const boxes = [...document.querySelectorAll(`input[name="m${n}"]`)];
+                boxes.forEach(cb => cb.addEventListener('change', () => {
+                    let sel = boxes.filter(c => c.checked).map(c => c.value);
+                    if (sel.length > b.nums.length) { cb.checked = false; sel = sel.filter(v => v !== cb.value); }
+                    b.nums.forEach((k, i) => user[k] = sel[i] || "");
+                    updateNav();
+                }));
+            } else if (b.type === 'select') {
+                document.getElementById(`sel-${n}`).addEventListener('change', e => { user[n] = e.target.value; updateNav(); });
+            } else {
+                document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                    if (e.target.checked) user[n] = e.target.value;
+                    updateNav();
+                }));
+            }
+        });
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        nav.innerHTML = `<span>Part ${TEST.part}</span>` + NUMS.map(n => `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`).join('');
+        nav.querySelectorAll('.nav-num').forEach(btn => btn.addEventListener('click', () => {
+            const n = +btn.dataset.q;
+            const el = document.getElementById(`q-${n}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const inp = document.getElementById(`inp-${n}`) || document.getElementById(`sel-${n}`);
+            if (inp && !submitted) setTimeout(() => inp.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        NUMS.forEach(n => {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (user[n]) b.classList.add('answered');
+        });
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const blanks = NUMS.filter(n => !user[n]).length;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        TEST.blocks.filter(b => b.type === 'multi').forEach(b => {
+            const sel = b.nums.map(k => user[k]).filter(Boolean);
+            const hits = sel.filter(v => b.correct.includes(v)), miss = sel.filter(v => !b.correct.includes(v));
+            const ordered = [...hits, ...miss];
+            b.nums.forEach((k, i) => user[k] = ordered[i] || "");
+        });
+        NUMS.forEach(n => {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const mb = blockOf[n];
+            if (mb.type === 'multi') {
+                if (n !== mb.nums[0]) return;
+                const sel = mb.nums.map(k => user[k]).filter(Boolean);
+                const cnt = sel.filter(v => mb.correct.includes(v)).length;
+                const box = document.getElementById(`exp-${n}`);
+                box.innerHTML = multiExp(mb, sel, cnt);
+                box.className = `exp show ${cnt === mb.correct.length ? 'ok' : 'bad'}`;
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (mb.correct.includes(l.dataset.val)) l.classList.add('is-correct');
+                    else if (sel.includes(l.dataset.val)) l.classList.add('is-wrong');
+                });
+                return;
+            }
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            const t = blockOf[n].type;
+            if (t === 'notes') document.getElementById(`inp-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'dragnotes') document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'select') document.getElementById(`sel-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                if (l.dataset.val === correctVal(n)) l.classList.add('is-correct');
+                else if (l.dataset.val === user[n]) l.classList.add('is-wrong');
+            });
+        });
+        document.querySelectorAll('.notes-exp-title').forEach(x => x.classList.add('show'));
+        document.querySelectorAll('.quiz-panel input, .quiz-panel select').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / ${TOTAL}`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/${TOTAL} câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = `0 / ${TOTAL}`;
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
